@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ระบบเก็บข้อมูลหมู่บ้าน</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1d2433;--mu:#667085;--bd:#e3e6ec;--pr:#2f6f4f;--pr2:#e4f1ea;--wa:#b54708;--wa2:#fef0c7;--er:#b42318;--er2:#fee4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14171c;--card:#1d2128;--tx:#eceff4;--mu:#9aa3b2;--bd:#2d333d;--pr:#6fcf97;--pr2:#1f3a2c;--wa:#fdb022;--wa2:#40300f;--er:#f97066;--er2:#47201d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14171c;--card:#1d2128;--tx:#eceff4;--mu:#9aa3b2;--bd:#2d333d;--pr:#6fcf97;--pr2:#1f3a2c;--wa:#fdb022;--wa2:#40300f;--er:#f97066;--er2:#47201d;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 "Noto Sans Thai","Sarabun",system-ui,sans-serif}
+header{padding:16px 16px 0;max-width:980px;margin:auto}h1{font-size:20px;margin:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.userbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit}
+nav button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+main{max-width:980px;margin:auto;padding:14px 16px 40px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+label{display:block;font-size:13px;color:var(--mu);margin-bottom:3px}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit}
+.btn{background:var(--pr);color:#fff;border:0;padding:8px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}.btn.r{background:var(--er)}.btn.s{padding:4px 10px;font-size:13px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;background:var(--pr2);color:var(--pr)}
+.tag.w{background:var(--wa2);color:var(--wa)}.tag.e{background:var(--er2);color:var(--er)}.tag.m{background:var(--bd);color:var(--mu)}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}.mu{color:var(--mu);font-size:13px}.acts{display:flex;gap:6px;flex-wrap:wrap}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .h{text-align:center;font-size:12px;color:var(--mu)}
+.day{min-height:62px;border:1px solid var(--bd);border-radius:8px;padding:4px;cursor:pointer;font-size:12px;overflow:hidden}
+.day.t{border-color:var(--pr)}.day.sel{background:var(--pr2)}.day .n{font-weight:600}
+.dot{display:block;background:var(--pr);color:#fff;border-radius:4px;padding:0 4px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.alert{background:var(--wa2);color:var(--wa);border:1px solid var(--wa);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.alert.e{background:var(--er2);color:var(--er);border-color:var(--er)}
+.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+.rc{background:#fff;color:#111;padding:24px;border-radius:10px;max-width:420px;width:100%}.rc h3{text-align:center;margin:0 0 12px}
+.rc td{padding:3px 0;vertical-align:top}
+.dtw{position:relative;display:block;min-width:150px}.dts{display:block;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-height:38px;font-size:14px}.dts::after{content:'📅';float:right}.dts.ph{color:var(--mu)}.dtw input{position:absolute;inset:0;width:100%!important;height:100%;opacity:0;cursor:pointer;margin:0}.dtw.dis .dts{opacity:.6}.dtw.dis input{cursor:not-allowed}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.login-card{max-width:400px;width:100%}
+.toast{position:fixed;bottom:16px;right:16px;background:var(--card);border:1px solid var(--pr);color:var(--tx);padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px #0002;z-index:50;font-size:13px}
+@media print{body *{visibility:hidden}.rc,.rc *{visibility:visible}.modal{position:static!important;background:none;overflow:visible!important;display:block!important;padding:0!important}.rc{position:absolute;left:0;top:0}}
+</style></head><body>
+<div id="auth-screen" class="login-wrap" style="display:none">
+  <div class="card login-card">
+    <h1 style="margin-bottom:4px">🏘️ ระบบเก็บข้อมูลหมู่บ้าน</h1>
+    <p class="mu" style="margin-top:0;margin-bottom:14px">กรุณาเข้าสู่ระบบด้วยบัญชีแอดมินหรือทีมงาน</p>
+    <div id="login-err" class="alert e" style="display:none"></div>
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div style="margin-bottom:10px">
+        <label for="login-email">อีเมล</label>
+        <input id="login-email" type="email" required autocomplete="email" placeholder="admin@village.local">
+      </div>
+      <div style="margin-bottom:14px">
+        <label for="login-pass">รหัสผ่าน</label>
+        <input id="login-pass" type="password" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button id="login-btn" class="btn" type="submit" style="width:100%">เข้าสู่ระบบ</button>
+    </form>
+  </div>
+</div>
+
+<div id="app-shell" style="display:none">
+  <header>
+    <div class="topbar">
+      <h1>🏘️ ระบบเก็บข้อมูลหมู่บ้าน</h1>
+      <div class="userbar">
+        <span id="sync-badge" class="tag">🟢 ซิงค์อัตโนมัติ</span>
+        <span id="user-badge" class="mu"></span>
+        <button class="btn g s" onclick="loadData(true)">รีเฟรช</button>
+        <button id="btn-import" class="btn g s" style="display:none" onclick="importLocalData()">นำเข้าข้อมูลเดิม</button>
+        <button id="btn-team" class="btn g s" style="display:none" onclick="openTeamModal()">จัดการทีมงาน</button>
+        <button class="btn g s" onclick="openPasswordModal()">เปลี่ยนรหัสผ่าน</button>
+        <button class="btn g s" onclick="logout()">ออกจากระบบ</button>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+  <main id="app"></main>
+</div>
+
+<div id="modal"></div><div id="dlg"></div><div id="toast"></div>
+<script src="/app.js"></script>
+</body></html>

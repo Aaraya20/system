@@ -1,0 +1,21 @@
+{
+  "name": "village-system",
+  "version": "1.0.0",
+  "description": "ระบบเก็บข้อมูลหมู่บ้าน พร้อมระบบล็อกอินแอดมินและฐานข้อมูลกลางสำหรับทีม",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node test/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
